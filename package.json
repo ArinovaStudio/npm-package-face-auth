@@ -1,14 +1,10 @@
 {
-  "name": "face-auth-sdk",
-  "version": "1.0.0",
-  "description": "",
-  "types": "./dist/index.d.ts",
+  "name": "@arinova/react-face-auth",
+  "version": "1.0.0", 
+  "description": "Face Auth SDK by Arinova Studio",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
-  "scripts": {
-    "build": "tsup src/index.ts --format cjs,esm --dts",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -16,13 +12,21 @@
       "require": "./dist/index.js"
     }
   },
-  "files": ["dist"],
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "files": [
+    "dist",
+    "prisma"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "postinstall": "prisma generate --schema=./prisma/schema.prisma"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.0",
+    "prisma": "^6.19.0"  
+  },
   "devDependencies": {
-    "@types/node": "^25.0.10",
-    "tsup": "^8.5.1",
-    "typescript": "^5.9.3"
+    "@types/node": "^20.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
   }
 }
